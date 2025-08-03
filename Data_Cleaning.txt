@@ -1,0 +1,22 @@
+2 tập dl:
+	+ CO2 emission by countries.csv: Bộ dữ liệu này sẽ giúp các nhà nghiên cứu và chuyên gia 	môi trường dự đoán về sự nóng lên toàn cầu. Do đó, các quốc gia nên đặt mục tiêu giảm lượng 	này hàng năm.
+	+ world_country_and_usa_states_latitude_and_longitude_values.csv: Tọa độ GPS cho mọi quốc 	gia trên thế giới và mọi tiểu bang của Hoa Kỳ.
+
+Làm sạch dữ liệu:
+	1. Reset index data latitude
+	2. Đổi tên cột 'country' -> 'Country' 
+	=> Để merge data CO2 với data latitude tạo thành 1 bộ dữ liệu mới bao gồm các cột: Country	Code	Calling Code	Year	CO2 emission (Tons)	Population(2022)	Area	% of World	Density(km2)	latitude	longitude
+	3. Chuyển hết các dữ liệu dạng string về dạng int hoặc float
+		3.1 Loại bỏ kí hiệu '%' của cột '% of World'
+		3.2 Loại bỏ '/km2' của cột 'Density(km2)'
+		3.3 Đổi tên cột 'Density(km2)' thành 'Density(population per km²)' để xác định rõ 		cột biểu thị những gì 
+		3.4 Vì dữ liệu ở cột 'Density(population per km²)' đang là dạng float ',' -> ta cần 		đưa về dạng float '.'
+		3.5 Đổi kiểu dl của các dạng string thành float
+	4. Xử lý dữ liệu thiếu
+		4.1 Dùng knninputer với k=3 để fill các giá trị thiếu (Khi cần điền giá trị bị 				thiếu, nó sẽ tìm 3 hàng gần nhất (theo khoảng cách Euclidean giữa các cột không thiếu)
+		4.2 fit sẽ tính toán khoảng cách giữa các hàng để tìm ra 3 điểm gần nhau nhất để tìm mean
+		4.3 Sử dụng KNNImputer đã được fit() trước đó để điền giá trị bị thiếu trong các 			cột số bằng cách lấy trung bình từ các hàng gần nhất (Lọc ra các cột số và trừ các cột 			chuỗi ('Country')
+		4.4 Vì transform xong thì sẽ thu dc mảng numpy nên phải chuyển thành df và giữ nguyên tên   		các cột ban đầu
+		4.5 Nối lại cột chuỗi 'Country' (bị loại bỏ lúc đầu) với phần dữ liệu số đã xử lý
+		4.6 Đổi cột 'Year' về lại int
+
